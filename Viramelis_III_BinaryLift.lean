@@ -14,7 +14,7 @@ def BinaryStable (ν r xA xB : ι → ℝ) (a : ℝ) : Prop :=
   (∑ i, (xA i + xB i)) = 1 ∧
   a = score (fun i => xA i + xB i) r ∧
   (∑ i, xA i) = a ∧
-  (∀ i, xA i ≤ 2 * a * ν i ∧ xB i ≤ 2 * (1-a) * ν i)
+  (∀ i, xA i ≤ (Nat.cast (2 : ℕ) : ℝ) * a * ν i ∧ xB i ≤ (Nat.cast (2 : ℕ) : ℝ) * (1-a) * ν i)
 
 /-- The state-space feasibility and stability equations reduce exactly to the capped simplex. -/
 theorem binary_stable_lift (ν r : ι → ℝ) (a : ℝ) (hp : Posterior ν r) :

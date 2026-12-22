@@ -31,7 +31,7 @@ theorem reassemble_extended_assignment (K : FrontierKernel A S I R J) (n : ℕ)
   unfold reassembleFrontier extendAssignment
   simp only [Equiv.apply_symm_apply]
   have hit := congrArg old ((K.split n h).symm_apply_apply i)
-  cases he : (K.split n h) i <;> simpa only [he] using hit
+  cases he : (K.split n h) i <;> simpa only [he, Option.elim] using hit
 
 omit [(n : ℕ) → Fintype (R n)] [(n : ℕ) → DecidableEq (J n)] [Fintype A] [Fintype S] in
 /-- Exact one-step probability kernel for the complete hidden/observed

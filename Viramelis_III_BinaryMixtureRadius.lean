@@ -18,7 +18,7 @@ def mixedSignalMass (ν : S → ℝ) (t : ℝ) : Option S → ℝ
   | some s => t*ν s
 
 def mixedSignalPosterior (r : S → ℝ) : Option S → ℝ
-  | none => 1/2
+  | none => 1 / (Nat.cast (2 : ℕ) : ℝ)
   | some s => r s
 
 theorem mixed_posterior_valid (ν r : S → ℝ) (hp : Posterior ν r)
@@ -49,6 +49,7 @@ theorem mixed_radius_formula (ν r : S → ℝ) (t m : ℝ) :
   unfold radius
   rw [Fintype.sum_option]
   simp only [mixedSignalMass, mixedSignalPosterior, mul_assoc, ← Finset.mul_sum]
+  norm_num
 
 /-- The weighted median minimizes the absolute-deviation function. This
 follows directly from the previously proved exact capped-simplex optimum. -/

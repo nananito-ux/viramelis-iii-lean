@@ -8,9 +8,9 @@ noncomputable section
 
 /-- Complete finite observed history: prior history, revealed selected list,
 and one observed signal for each fresh child slot. -/
-@[reducible] def FrontierTrace (A S : Type) (J : ℕ → Type) : ℕ → Type
-  | 0 => Unit
-  | n+1 => FrontierTrace A S J n × A × (J n → S)
+@[reducible] def FrontierTrace (A S : Type) (J : ℕ → Type) : ℕ → Type :=
+  Nat.rec (motive := fun _ => Type) Unit
+    (fun n previous => previous × A × (J n → S))
 
 /-- Finite stage model. Slot equivalences may depend on the complete
 history and encode the adaptive selection and enumeration of the frontier.

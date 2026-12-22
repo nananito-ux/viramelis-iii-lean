@@ -43,9 +43,7 @@ theorem safe_posterior_mass_identity {A S : Type*} [Fintype A]
 value and the remaining unobserved values through the slot equivalence. -/
 def reassembleFrontier {I R A : Type*} (e : I ≃ Option R)
     (selected : A) (rest : R → A) : I → A :=
-  fun i => match e i with
-    | none => selected
-    | some j => rest j
+  fun i => Option.elim (e i) selected rest
 
 theorem old_frontier_product_split {I R A : Type*} [Fintype I] [Fintype R]
     (e : I ≃ Option R) (w : I → A → ℝ) (a : A) (x : R → A) :

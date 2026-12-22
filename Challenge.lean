@@ -87,7 +87,7 @@ def BinaryStable (ν r xA xB : ι → ℝ) (a : ℝ) : Prop :=
   (∑ i, (xA i + xB i)) = 1 ∧
   a = score (fun i => xA i + xB i) r ∧
   (∑ i, xA i) = a ∧
-  (∀ i, xA i ≤ 2 * a * ν i ∧ xB i ≤ 2 * (1-a) * ν i)
+  (∀ i, xA i ≤ (Nat.cast (2 : ℕ) : ℝ) * a * ν i ∧ xB i ≤ (Nat.cast (2 : ℕ) : ℝ) * (1-a) * ν i)
 end
 
 section
@@ -97,7 +97,7 @@ def mixedSignalMass (ν : S → ℝ) (t : ℝ) : Option S → ℝ
   | some s => t*ν s
 
 def mixedSignalPosterior (r : S → ℝ) : Option S → ℝ
-  | none => 1/2
+  | none => 1 / (Nat.cast (2 : ℕ) : ℝ)
   | some s => r s
 end
 
@@ -158,12 +158,10 @@ def safePosterior {A S : Type*} [Fintype A] (k : S → A → ℝ)
   if jointSignalMass k s = 0 then default a else k s a / jointSignalMass k s
 def reassembleFrontier {I R A : Type*} (e : I ≃ Option R)
     (selected : A) (rest : R → A) : I → A :=
-  fun i => match e i with
-    | none => selected
-    | some j => rest j
-@[reducible] def FrontierTrace (A S : Type) (J : ℕ → Type) : ℕ → Type
-  | 0 => Unit
-  | n+1 => FrontierTrace A S J n × A × (J n → S)
+  fun i => Option.elim (e i) selected rest
+@[reducible] def FrontierTrace (A S : Type) (J : ℕ → Type) : ℕ → Type :=
+  Nat.rec (motive := fun _ => Type) Unit
+    (fun n previous => previous × A × (J n → S))
 structure FrontierKernel (A S : Type) (I R J : ℕ → Type) where
   split : ∀ n, FrontierTrace A S J n → (I n ≃ Option (R n))
   join : ∀ n, FrontierTrace A S J (n+1) → (I (n+1) ≃ R n ⊕ J n)
