@@ -2,8 +2,10 @@ version: "v0.4"
 project:
   name: "VIRAMELIS III — stable type proportions under partial information in branching trees"
   description: >-
-    Finite-state marked offspring expectations, recursively defined finite-history
-    joint laws, the conditional almost-sure feasibility and stability theorem,
+    A finite weighted-sum marked offspring identity, recursive finite-history
+    weight factorization and separate normalization, almost-sure feasibility of
+    convergent normalized processed state frequencies and the projected-balance
+    equivalence for physical stability,
     compactness extraction of a state witness, the strict-activity spectral
     certificate, exact binary stable interval, all-step binary priority endpoint
     from explicit queue and offspring-error conditions, and signal-degradation
@@ -21,7 +23,7 @@ sources:
     type: paper
     location: "Lemma 2.1, Theorem 3.1, Theorem 4.1 (scoped statements in Challenge.lean)"
     relationship: formalizes
-    note: "The conditional finite-history construction, feasibility and stability, strict spectral reduction, binary interval and pathwise priority endpoint and interpolation are formalized. General urn convergence and full infinite addressed-tree realization are not independently mechanized."
+    note: "Finite-history weight factorization and normalization under distinct hypotheses, feasibility of convergent subsequences, the projected-balance equivalence for physical stability, strict spectral reduction, binary interval, pathwise priority endpoint and interpolation are formalized. General urn convergence and full infinite addressed-tree realization are not independently mechanized."
     license: CC-BY-4.0
     author_endorsement: participated
 classification:
@@ -83,11 +85,21 @@ automation:
 fidelity:
   divergences: >-
     Finite offspring lists are encoded using padded slots. The recursive joint
-    mass construction handles impossible histories by a normalized default whose
-    mass is zero. The main stochastic statement is conditional on a probability-space
-    realization of the recursive finite joint masses and on the state-posterior
-    and legal frontier accounting hypotheses. It is not a construction of every
-    admissible randomized addressed-tree process. The strict-target result
+    mass construction uses default weights at zero signal marginal. The compared
+    factorization only requires nonnegative fresh weights; separate normalization
+    assumes each initial row and the default row sum to one (nonnegativity is
+    additionally required for probability interpretations). The marked offspring
+    identity assumes each signal row sums to one; its probability interpretation
+    additionally needs nonnegative normalized offspring and signal rows. The main
+    stochastic statement assumes a probability-space realization, consistent
+    measurable histories, matching selected-state weights with normalized state rows, and an additive
+    count recurrence with almost surely nonnegative counts at each step. These
+    counts need not equal the realized frontier or imply pre-update availability.
+    Along a diverging subsequence with convergent normalized processed state
+    frequencies the limit is feasible; physical stability along it is equivalent
+    to projected balance, not unconditional. The binary radius is weighted mean
+    absolute deviation about a weighted median. This is not a construction of
+    every admissible randomized addressed-tree process. The strict-target result
     mechanizes the spectral certificate and inverse activity formula, not
     Janson's general urn convergence theorem. Binary all-step endpoint is proved
     under explicit local queue, prefix accounting and martingale-error conditions;
