@@ -1,0 +1,33 @@
+name: Verify Lean proofs
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Fetch pinned Mathlib dependency artifacts
+        run: |
+          set -euo pipefail
+          modules=$(grep -hE '^(public )?import Mathlib\.' *.lean | grep -o 'Mathlib\.[A-Za-z0-9_.]*' | sort -u | xargs)
+          lake exe cache get $modules
+      - name: Build all proved modules
+        run: lake build
+      - name: Compile independent statement specification
+        run: lake build Challenge
+      - name: Check published claims
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true AuditAll.lean | tee full-audit.txt
+          if grep -qE 'sorryAx|Lean.ofReduceBool' full-audit.txt; then exit 1; fi
