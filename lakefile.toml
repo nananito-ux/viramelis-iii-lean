@@ -1,0 +1,95 @@
+name = "viramelis_iii"
+version = "1.0.0"
+defaultTargets = ["ViramelisIII", "Solution", "AuditAll"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "ViramelisIII"
+roots = [
+  "Viramelis_III_ActualFrontierQueue",
+  "Viramelis_III_AnnotatedOffspring",
+  "Viramelis_III_BinaryAllStep",
+  "Viramelis_III_BinaryArrivalLimits",
+  "Viramelis_III_BinaryBounds",
+  "Viramelis_III_BinaryChildLaw",
+  "Viramelis_III_BinaryComplement",
+  "Viramelis_III_BinaryConcretePolicy",
+  "Viramelis_III_BinaryCorollaries",
+  "Viramelis_III_BinaryLift",
+  "Viramelis_III_BinaryMixtureRadius",
+  "Viramelis_III_BinaryPathStability",
+  "Viramelis_III_BinaryPriorityFIFO",
+  "Viramelis_III_BinaryQueueEndpoint",
+  "Viramelis_III_BoundarySelection",
+  "Viramelis_III_BoundedMartingale",
+  "Viramelis_III_BoundedMeasurable",
+  "Viramelis_III_ConcreteQueueConditions",
+  "Viramelis_III_DependentHistoryStrongLaw",
+  "Viramelis_III_DepthExhaustion",
+  "Viramelis_III_DiscoveryPrefixLimit",
+  "Viramelis_III_ExplorationLimits",
+  "Viramelis_III_FIFOLimits",
+  "Viramelis_III_FrontierProduct",
+  "Viramelis_III_FrontierUpdate",
+  "Viramelis_III_HistoryConditional",
+  "Viramelis_III_HistoryOffspring",
+  "Viramelis_III_HistoryStrongLaw",
+  "Viramelis_III_LinearMoment",
+  "Viramelis_III_MedianExistence",
+  "Viramelis_III_OffspringCounts",
+  "Viramelis_III_OldestService",
+  "Viramelis_III_PhysicalExploration",
+  "Viramelis_III_PhysicalWitness",
+  "Viramelis_III_PrefixError",
+  "Viramelis_III_PriorityBounds",
+  "Viramelis_III_PriorityChoice",
+  "Viramelis_III_PriorityGroupLimits",
+  "Viramelis_III_PriorityLimits",
+  "Viramelis_III_PriorityMedian",
+  "Viramelis_III_PriorityModel",
+  "Viramelis_III_PriorityRank",
+  "Viramelis_III_PriorityService",
+  "Viramelis_III_ProductExploration",
+  "Viramelis_III_RecursiveErrorLaw",
+  "Viramelis_III_RecursiveFrontier",
+  "Viramelis_III_RecursiveFrontierStep",
+  "Viramelis_III_RecursiveHistoryMass",
+  "Viramelis_III_RecursiveJointConsistency",
+  "Viramelis_III_RecursiveRealization",
+  "Viramelis_III_RecursiveTreeLimits",
+  "Viramelis_III_RestartStages",
+  "Viramelis_III_RestartStopping",
+  "Viramelis_III_SelectedHistoryLaw",
+  "Viramelis_III_SelectedMarginal",
+  "Viramelis_III_SquareBorelCantelli",
+  "Viramelis_III_SquareExceptions",
+  "Viramelis_III_SquareGroupService",
+  "Viramelis_III_SquareLimits",
+  "Viramelis_III_SquareSecondMoment",
+  "Viramelis_III_StateBalance",
+  "Viramelis_III_StateLimits",
+  "Viramelis_III_StochasticNecessity",
+  "Viramelis_III_StrictUrnCertificate",
+  "Viramelis_III_UrnComplex",
+  "Viramelis_III_UrnGenerator",
+  "Viramelis_III_UrnUniqueness",
+  "Viramelis_III_DiscoveryRank",
+  "Viramelis_III_ConcreteTypePrefix",
+  "Viramelis_III_ConcreteAccounting",
+  "Viramelis_III_ConcreteBinaryEndpoint",
+]
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "AuditAll"
+
+[[lean_lib]]
+name = "Challenge"
+moreLeanArgs = ["-DwarningAsError=false"]

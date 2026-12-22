@@ -1,0 +1,100 @@
+version: "v0.4"
+project:
+  name: "VIRAMELIS III — stable type proportions under partial information in branching trees"
+  description: >-
+    Finite-state marked offspring expectations, recursively defined finite-history
+    joint laws, the conditional almost-sure feasibility and stability theorem,
+    compactness extraction of a state witness, the strict-activity spectral
+    certificate, exact binary stable interval, all-step binary priority endpoint
+    from explicit queue and offspring-error conditions, and signal-degradation
+    interpolation are formalized. The infinite probability-space realization and
+    classical Janson urn convergence theorem remain explicit external premises;
+    the registration does not assert an unconditional mechanization of the full
+    branching-process existence theorem.
+  authors: ["Viktor Diakin"]
+  responsible_maintainers: ["Viktor Diakin"]
+  license: CC-BY-4.0
+sources:
+  - title: "Stable Type Proportions under Partial Information in Branching Trees"
+    authors: ["Viktor Diakin"]
+    id: "https://hexagonmath.org/2611.01233v1"
+    type: paper
+    location: "Lemma 2.1, Theorem 3.1, Theorem 4.1 (scoped statements in Challenge.lean)"
+    relationship: formalizes
+    note: "The conditional finite-history construction, feasibility and stability, strict spectral reduction, binary interval and pathwise priority endpoint and interpolation are formalized. General urn convergence and full infinite addressed-tree realization are not independently mechanized."
+    license: CC-BY-4.0
+    author_endorsement: participated
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: ["60J80", "60G42", "60C05"]
+status:
+  scope: "The eight compared declarations in Solution.lean and their dependencies contain zero proof holes. Challenge.lean is a separate independent statement specification with eight intentional sorrys."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PalomarIII.annotated_mean_matrix
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarIII.recursive_frontier_product
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarIII.realized_recursive_tree_limits
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarIII.physical_limit_has_state_witness
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarIII.strict_urn_spectral_certificate
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarIII.binary_stable_interval
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarIII.binary_priority_queue_allstep_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PalomarIII.mixed_radius_attains_every_deviation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT Dots (Nova; underlying model identifier unavailable)"]
+      framework: ChatGPT
+      tool_setup: "Lean 4.36.0, pinned Mathlib, finite recursive history laws, probability and asymptotic proofs, staged strict compilations and axiom audits."
+  notes: "AI-assisted formalization under the author's direction; no independent human peer review is claimed."
+fidelity:
+  divergences: >-
+    Finite offspring lists are encoded using padded slots. The recursive joint
+    mass construction handles impossible histories by a normalized default whose
+    mass is zero. The main stochastic statement is conditional on a probability-space
+    realization of the recursive finite joint masses and on the state-posterior
+    and legal frontier accounting hypotheses. It is not a construction of every
+    admissible randomized addressed-tree process. The strict-target result
+    mechanizes the spectral certificate and inverse activity formula, not
+    Janson's general urn convergence theorem. Binary all-step endpoint is proved
+    under explicit local queue, prefix accounting and martingale-error conditions;
+    a concrete finite-frontier priority rule, actual FIFO/count accounting,
+    exhaustive service and physical convergence conditional on the two error laws
+    are separately proved. Appendix cutoff and peripheral-pole claims are outside the
+    compared scope. No scientific-priority or human-review claim is made.
+review:
+  status: self-assessed
+  notes: "Lean kernel replay and axiom audits; independent machine verification requested only after mechanical preflight passes."

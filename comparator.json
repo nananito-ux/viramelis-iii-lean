@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarIII.annotated_mean_matrix",
+    "PalomarIII.recursive_frontier_product",
+    "PalomarIII.realized_recursive_tree_limits",
+    "PalomarIII.physical_limit_has_state_witness",
+    "PalomarIII.strict_urn_spectral_certificate",
+    "PalomarIII.binary_stable_interval",
+    "PalomarIII.binary_priority_queue_allstep_upper",
+    "PalomarIII.mixed_radius_attains_every_deviation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
