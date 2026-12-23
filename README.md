@@ -1,5 +1,9 @@
 # VIRAMELIS III — formalization of stable type proportions under partial information in branching trees
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-23-000070.svg)](https://data.palomar-registry.org/entries/PALOMAR-2026-12-23-000070-v1.json)
+
+**Palomar registration:** [PALOMAR-2026-12-23-000070 v1 (official registry data)](https://data.palomar-registry.org/entries/PALOMAR-2026-12-23-000070-v1.json), registered 23 December 2026 on the exact source commit [`b5f7e464cd2d9098f91f5b2a6cd2d84689a8e481`](https://github.com/nananito-ux/viramelis-iii-lean/tree/b5f7e464cd2d9098f91f5b2a6cd2d84689a8e481). The eight selected declarations passed mechanical verification; the automated editorial review found no blocking problem. The registration covers the exact statements below, not an unconditional mechanization of the full branching-process existence theorem, novelty, or human peer review.
+
 Viktor Diakin, *Stable Type Proportions under Partial Information in Branching Trees*, [Hexagon 2611.01233v1](https://hexagonmath.org/2611.01233v1), Lemma 2.1 and Theorems 3.1, 4.1.
 
 This project formalizes the article's finite-state and pathwise arguments, with the infinite stochastic realization and standard urn-convergence result explicitly separated. It is an AI-assisted formalization maintained by the author; a machine check is not independent human peer review or a novelty certificate.
